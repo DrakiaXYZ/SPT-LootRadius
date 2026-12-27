@@ -11,6 +11,7 @@ namespace DrakiaXYZ.LootRadius.Helpers
         public static ConfigFile Config;
 
         public static ConfigEntry<float> LootRadius;
+        public static ConfigEntry<bool> LogHiddenItems;
 
         public static List<ConfigEntryBase> ConfigEntries = new List<ConfigEntryBase>();
 
@@ -26,6 +27,15 @@ namespace DrakiaXYZ.LootRadius.Helpers
                     "The distance to include loot from",
                     new AcceptableValueRange<float>(0f, 10f),
                     new ConfigurationManagerAttributes { })));
+
+            ConfigEntries.Add(LogHiddenItems = Config.Bind(
+                GeneralSectionTitle,
+                "Log Hidden Items",
+                false,
+                new ConfigDescription(
+                    "Log the items that are in range, but aren't shown because something is in the way",
+                    null,
+                    new ConfigurationManagerAttributes { IsAdvanced = true })));
 
             RecalcOrder();
         }
